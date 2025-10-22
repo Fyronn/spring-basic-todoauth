@@ -28,8 +28,15 @@ public class SecurityConfig {
                 .csrf(csrf -> csrf.disable()) // REST + JWT için kapatıyoruz
                 .sessionManagement(sm -> sm.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
                 .authorizeHttpRequests(reg -> reg
-                        .requestMatchers("/api/auth/**").permitAll() // register/login serbest
-                        .anyRequest().authenticated()               // diğer her şey auth ister
+                        .requestMatchers(
+                                "/api/auth/**",
+                                "/v3/api-docs/**",
+                                "/swagger-ui/**",
+                                "/swagger-ui.html,",
+                                "/api-docs/**",
+                                "/swagger"
+                                ).permitAll()
+                        .anyRequest().authenticated()
                 )
                 .addFilterBefore(jwtAuthFilter, UsernamePasswordAuthenticationFilter.class);
         return http.build();
